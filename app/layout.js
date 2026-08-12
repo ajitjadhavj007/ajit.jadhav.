@@ -2,7 +2,7 @@ import "./globals.css";
 
 export const metadata = {
   title: "Portfolio",
-  description: "Saee Portfolio",
+  description: "Ajit Portfolio",
 };
 
 export default function RootLayout({ children }) {
