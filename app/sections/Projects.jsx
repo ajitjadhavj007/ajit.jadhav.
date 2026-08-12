@@ -24,7 +24,7 @@ const projects = [
     title: "Mentor–Mentee Portal Management System",
     description:
       "Developed a web-based Mentor–Mentee Portal Management System to digitalize student mentoring and academic monitoring processes.",
-    image: "/projects/mentoor.png",
+    image: "/projects/mentoor_menti.png",
     tech: ["Next.js", "Tailwind CSS", "Node.js", "MySQL", "PDF Generator"],
     live: "",
     github: "https://github.com/ajitjadhavj007/mentor_menti_portal",
@@ -33,7 +33,7 @@ const projects = [
     title: "Leave Management System",
     description:
       "A web-based Leave Management System designed to simplify employee leave applications, approvals, and tracking with separate Admin and User access.",
-    image: "/projects/leave_management.png",
+    image: "/projects/leave_db.png",
     tech: ["Next.js", "Tailwind CSS", "Node.js", "MongoDb", "python", "nodemailer"],
     live: "",
     github: "",

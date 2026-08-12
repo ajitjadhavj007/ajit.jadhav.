@@ -23,11 +23,22 @@ export default function Footer() {
           </nav>
 
           {/* Social Icons */}
-          <div className="flex gap-5 mb-12">
-            <SocialIcon href="https://github.com/ajitjadhavj007/" icon={<Github size={20} />} />
-            <SocialIcon href="www.linkedin.com/in/ajit-jadhav123" icon={<Linkedin size={20} />} />
-            <SocialIcon href="[ajitjadhavj007@gmail.com]" icon={<Mail size={20} />} />
-          </div>
+         <div className="flex gap-5 mb-12">
+  <SocialIcon
+    href="https://github.com/ajitjadhavj007"
+    icon={<Github size={20} />}
+  />
+
+  <SocialIcon
+    href="https://www.linkedin.com/in/ajit-jadhav123"
+    icon={<Linkedin size={20} />}
+  />
+
+  <SocialIcon
+    href="mailto:ajitjadhavj007@gmail.com"
+    icon={<Mail size={20} />}
+  />
+</div>
 
           {/* Bottom Copyright Section */}
           <div className="w-full pt-8 border-t border-gray-900 flex flex-col md:flex-row justify-between items-center gap-4">

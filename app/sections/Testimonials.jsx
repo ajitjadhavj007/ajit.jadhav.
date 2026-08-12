@@ -6,13 +6,13 @@ import Reveal from "../components/Reveal";
 const initialTestimonials = [
   {
     id: 1,
-    name: "Sakshi Shide",
+    name: "Sakshi Shinde",
     role: "Full-stack Developer at  Ycis Oit",
     text: "Working with Ajit was amazing! Their coding skills and attention to detail are top-notch.",
   },
   {
     id: 2,
-    name: "satish Doke",
+    name: "Satish Doke",
     role: "Project Manager at Ycis Oit ",
     text: "Ajit delivers high-quality projects on time. Professional, reliable, and creative!",
   },
