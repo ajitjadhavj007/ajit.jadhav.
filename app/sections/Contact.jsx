@@ -97,8 +97,8 @@ export default function Contact() {
             <div className="flex-1 flex flex-col gap-6">
               {/** Reusable Card Component **/}
               {[
-                { title: "Direct Message", info: "saee.mohite15@gmail.com", type: "Email", num: "01" },
-                { title: "Project Inquiries", info: "9226574523", type: "Phone", num: "02" },
+                { title: "Direct Message", info: "ajitjadhavj007@gmail.com", type: "Email", num: "01" },
+                { title: "Project Inquiries", info: "+91 7507693078", type: "Phone", num: "02" },
                 { title: "Let's Connect", info: "Satara, Maharashtra", type: "Location", num: "03" },
               ].map((card, idx) => (
                 <div key={idx} className="flex-1 relative overflow-hidden bg-[#0a0f1e] border border-gray-800 p-8 rounded-xl flex justify-between items-center group hover:border-blue-500/50 transition-all duration-500 shadow-[0_0_15px_rgba(37,99,235,0.3)] group-hover:shadow-[0_0_30px_rgba(37,99,235,0.6)]">

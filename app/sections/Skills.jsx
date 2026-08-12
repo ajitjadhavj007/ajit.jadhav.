@@ -1,78 +1,130 @@
 "use client";
 
-import Reveal from "../components/Reveal";
-import Image from "next/image";
+import { motion } from "framer-motion";
+import {
+  Code2,
+  Monitor,
+  Database,
+  Wrench,
+  Globe,
+  Terminal,
+} from "lucide-react";
 
-// Make sure you put these images in: public/skills/
 const skillCategories = [
   {
-    title: "Frontend Architecture",
-    skills: "React.js, Next.js, Tailwind CSS, & Responsive UI Design",
-    image: "/projects/edu-project.png",
+    title: "Frontend",
+    icon: <Monitor size={24} />,
+    color: "from-cyan-500 to-blue-500",
+    shadow: "shadow-cyan-500/20",
+    skills: ["React.js", "Next.js", "HTML5", "CSS3", "Tailwind CSS"],
   },
   {
-    title: "CMS & WordPress",
-    skills: "Theme Development, Plugin Integration, & SEO Optimization",
-    image: "/projects/edu-project1.png",
+    title: "Backend",
+    icon: <Globe size={24} />,
+    color: "from-violet-500 to-fuchsia-500",
+    shadow: "shadow-violet-500/20",
+    skills: ["Node.js", "Express.js", "FastAPI", "PHP"],
   },
   {
-    title: "System Programming",
-    skills: "Deep Learning with MATLAB, Python, & Java Logic",
-    image: "/projects/edu-project2.png",
+    title: "Databases",
+    icon: <Database size={24} />,
+    color: "from-emerald-500 to-green-500",
+    shadow: "shadow-emerald-500/20",
+    skills: ["MySQL", "MongoDB", "Oracle"],
   },
   {
-    title: "Development Tools",
-    skills: "Version Control (Git/GitHub) & VS Code Workflow",
-    image: "/projects/kidney-scan.png",
+    title: "Programming",
+    icon: <Terminal size={24} />,
+    color: "from-amber-500 to-orange-500",
+    shadow: "shadow-amber-500/20",
+    skills: ["JavaScript", "Python", "Java", "C / C++"],
+  },
+  {
+    title: "CMS / Frameworks",
+    icon: <Code2 size={24} />,
+    color: "from-pink-500 to-rose-500",
+    shadow: "shadow-pink-500/20",
+    skills: ["WordPress", "Laravel"],
+  },
+  {
+    title: "Dev Tools",
+    icon: <Wrench size={24} />,
+    color: "from-blue-500 to-indigo-500",
+    shadow: "shadow-blue-500/20",
+    skills: ["Git & GitHub", "Postman", "VS Code", "Figma", "Power BI"],
   },
 ];
 
 export default function Skills() {
   return (
-    <section id="skills" className="pt-16 pb-28 px-6 max-w-7xl mx-auto">
-      <Reveal>
-        {/* Header */}
-        <div className="grid md:grid-cols-2 gap-12 mb-20 items-start">
-          <div>
-            <h2 className="text-6xl font-serif leading-tight">
-              Technical <br /> Skills
-            </h2>
-          </div>
-          <div className="pt-10">
-            <p className="text-gray-400 font-light leading-relaxed max-w-md">
-              I have carefully built a stack of modern technologies that 
-              function as a system—focusing on performance, clean architecture, 
-              and intuitive user experiences.
-            </p>
-          </div>
-        </div>
+    <section
+      id="skills"
+      className="relative py-28 bg-[#020617] overflow-hidden"
+    >
+      {/* Glow */}
+      <div className="absolute top-0 left-0 w-96 h-96 bg-cyan-500/10 blur-[150px] rounded-full pointer-events-none" />
+      <div className="absolute bottom-0 right-0 w-96 h-96 bg-indigo-600/10 blur-[150px] rounded-full pointer-events-none" />
 
-        {/* Skills Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div className="max-w-7xl mx-auto px-6 relative z-10">
+
+        {/* Heading */}
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-center mb-16"
+        >
+          <p className="uppercase tracking-[8px] text-cyan-400 text-sm font-semibold">
+            My Expertise
+          </p>
+          <h2 className="text-5xl md:text-6xl font-bold text-white mt-4">
+            Technical Skills
+          </h2>
+          <p className="text-gray-400 mt-6 max-w-2xl mx-auto leading-relaxed">
+            Technologies, frameworks, databases, and tools I use to
+            build modern, scalable, and high-performance applications.
+          </p>
+        </motion.div>
+
+        {/* Grid Layout - Shows all categories simultaneously */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 relative z-10">
           {skillCategories.map((category, index) => (
-            <div key={index} className="group cursor-default">
-              {/* Image */}
-              <div className="aspect-[3/4] overflow-hidden bg-neutral-900 mb-6 grayscale hover:grayscale-0 transition-all duration-700 ease-in-out">
-                <Image
-                  src={category.image}
-                  alt={category.title}
-                  width={400}
-                  height={533} // 3:4 aspect ratio
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                />
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+              viewport={{ once: true }}
+              className="group relative rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl p-8 transition-all duration-500 hover:-translate-y-2 hover:border-white/20 hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.5)]"
+            >
+              {/* Card Ambient Glow */}
+              <div className={`absolute -inset-1 bg-gradient-to-br ${category.color} opacity-0 group-hover:opacity-10 transition duration-500 blur-2xl rounded-3xl`} />
+              
+              <div className="relative z-10 flex items-center gap-5 mb-8">
+                <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${category.color} flex items-center justify-center text-white shadow-lg ${category.shadow}`}>
+                  {category.icon}
+                </div>
+                <h3 className="text-2xl font-bold text-white">
+                  {category.title}
+                </h3>
               </div>
 
-              {/* Text */}
-              <h3 className="text-lg font-serif mb-2 group-hover:text-white transition-colors">
-                {category.title}
-              </h3>
-              <p className="text-[11px] uppercase tracking-widest text-gray-500 leading-loose">
-                {category.skills}
-              </p>
-            </div>
+              {/* Skills Badges */}
+              <div className="relative z-10 flex flex-wrap gap-3">
+                {category.skills.map((skill, idx) => (
+                  <span
+                    key={idx}
+                    className="px-4 py-2 text-sm font-medium rounded-full bg-white/5 border border-white/10 text-gray-300 transition-all duration-300 group-hover:bg-white/10 group-hover:text-white"
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </motion.div>
           ))}
         </div>
-      </Reveal>
+
+      </div>
     </section>
   );
 }

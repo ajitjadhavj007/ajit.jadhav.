@@ -1,174 +1,249 @@
 "use client";
 
-import Reveal from "../components/Reveal";
+import { useState } from "react";
 import Image from "next/image";
-import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import {
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
+  Github,
+} from "lucide-react";
 
 const projects = [
   {
-    id: "01",
-    title: "Kidney Stone Detection",
+    title: "AI-Powered Chatbot for College Website",
     description:
-      "A deep learning system for detecting kidney stones in medical images, improving diagnostic accuracy and speed.",
-    subText:
-      "Utilizes MATLAB and CNN models for precise medical image analysis.",
-    tech: "MATLAB • Deep Learning • CNN",
-    image: "/projects/kidney-scan.png",
-    theme: "dark",
-    link: "#",
+      "Developed an AI-powered chatbot for college websites to assist students, faculty, and visitors with information retrieval and support.",
+    image: "/projects/chatbot.jpeg",
+    tech: ["Next.js", "Python", "MongoDB", "Gemini API"],
+    live: "",
+    github: "",
   },
   {
-    id: "02",
-    title: "KBP University, Satara",
+    title: "Mentor–Mentee Portal Management System",
     description:
-      "KBP University’s official site with courses, resources, and announcements.",
-    subText:
-      "Explore academic programs, admissions, and campus updates.",
-    tech: "Next.js • Tailwind",
-    image: "/projects/edu-project.png",
-    theme: "light",
-    link: "https://unikbp.ac.in",
+      "Developed a web-based Mentor–Mentee Portal Management System to digitalize student mentoring and academic monitoring processes.",
+    image: "/projects/mentoor.png",
+    tech: ["Next.js", "Tailwind CSS", "Node.js", "MySQL", "PDF Generator"],
+    live: "",
+    github: "https://github.com/ajitjadhavj007/mentor_menti_portal",
   },
   {
-    id: "03",
-    title: "CSC College, Satara",
+    title: "Leave Management System",
     description:
-      "CSC College site with courses, faculty info, and campus events.",
-    subText:
-      "Provides insights on academic programs, admissions, and college activities.",
-    tech: "WordPress • SEO",
+      "A web-based Leave Management System designed to simplify employee leave applications, approvals, and tracking with separate Admin and User access.",
+    image: "/projects/leave_management.png",
+    tech: ["Next.js", "Tailwind CSS", "Node.js", "MongoDb", "python", "nodemailer"],
+    live: "",
+    github: "",
+  },
+  {
+    title: "CSC College",
+    description:
+      "College website built with WordPress with SEO optimization and a modern responsive interface.",
     image: "/projects/edu-project1.png",
-    theme: "dark",
-    link: "https://csc.ac.in",
+    tech: ["WordPress", "SEO"],
+    live: "https://csc.ac.in",
+    github: "",
   },
   {
-    id: "04",
-    title: "YCIS College, Satara",
+    title: "YCIS College",
     description:
-      "YCIS College’s official portal for students and parents, featuring academic schedules, news, and online resources.",
-    subText:
-      "Access programs, faculty details, and student services online.",
-    tech: "Next.js • Tailwind",
+      "Modern college portal developed for students and faculty with a responsive and user-friendly interface.",
     image: "/projects/edu-project2.png",
-    theme: "light",
-    link: "https://ycis.ac.in",
+    tech: ["Next.js", "Tailwind CSS", "Node.js", "MySQL"],
+    live: "https://ycis.ac.in",
+    github: "",
   },
 ];
 
 export default function Projects() {
   const [index, setIndex] = useState(0);
-  const [isHovered, setIsHovered] = useState(false);
-  const intervalRef = useRef(null);
 
-  const visibleProjects = [
-    projects[index],
-    projects[(index + 1) % projects.length],
-  ];
+  const next = () => {
+    setIndex((current) => (current + 1) % projects.length);
+  };
 
-  // Auto-slide effect
-  useEffect(() => {
-    if (!isHovered) {
-      intervalRef.current = setInterval(() => {
-        setIndex((prev) => (prev + 2) % projects.length);
-      }, 4000);
-    }
+  const prev = () => {
+    setIndex(
+      (current) => (current - 1 + projects.length) % projects.length
+    );
+  };
 
-    return () => clearInterval(intervalRef.current);
-  }, [isHovered]);
+  const project = projects[index];
 
   return (
-    <section id="projects" className="py-20 px-6 bg-black text-white">
-      <Reveal>
-        <div className="max-w-[90%] mx-auto">
-          {/* Header */}
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-serif uppercase tracking-[0.3em] text-white mb-4">
-              Projects
-            </h2>
-            <div className="h-1 w-24 bg-blue-600 mx-auto rounded-full"></div>
-          </div>
+    <section
+      id="projects"
+      className="relative overflow-hidden bg-[#020617] py-16 sm:py-20 lg:py-24"
+    >
+      {/* Background Glow */}
+      <div className="pointer-events-none absolute -left-40 -top-40 h-72 w-72 rounded-full bg-cyan-500/10 blur-[100px] sm:h-96 sm:w-96 sm:blur-[140px]" />
 
-          {/* Carousel */}
-          <div
-            className="overflow-hidden relative h-[450px] flex justify-center items-center"
-            onMouseEnter={() => setIsHovered(true)}
-            onMouseLeave={() => setIsHovered(false)}
+      <div className="pointer-events-none absolute -bottom-40 -right-40 h-72 w-72 rounded-full bg-blue-500/10 blur-[100px] sm:h-96 sm:w-96 sm:blur-[140px]" />
+
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+        {/* Section Heading */}
+        <div className="mb-10 text-center sm:mb-14 lg:mb-16">
+          <p className="text-xs uppercase tracking-[5px] text-cyan-400 sm:text-sm sm:tracking-[8px]">
+            Featured Work
+          </p>
+
+          <h2 className="mt-3 text-3xl font-bold text-white sm:mt-4 sm:text-4xl lg:text-5xl">
+            Projects
+          </h2>
+        </div>
+
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={index}
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -30 }}
+            transition={{ duration: 0.45 }}
+            className="grid grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-2 lg:gap-12"
           >
-            <AnimatePresence initial={false}>
-              <motion.div
-                key={index}
-                initial={{ x: "100%" }}
-                animate={{ x: 0 }}
-                exit={{ x: "-100%" }}
-                transition={{ duration: 0.8 }}
-                className="flex gap-6 w-max"
-                style={{ willChange: "transform" }}
-              >
-                {visibleProjects.map((project) => (
-                  <div
-                    key={project.id}
-                    className={`flex-shrink-0 w-[500px] h-[420px] flex flex-col rounded-3xl overflow-hidden p-6 transition-transform duration-500 hover:-translate-y-2 ${
-                      project.theme === "light"
-                        ? "bg-[#F9E5DE] text-black"
-                        : "bg-[#1A1A1A] text-white"
-                    }`}
-                  >
-                    {/* Number & Title */}
-                    <div className="mb-4">
-                      <span className="text-4xl font-serif block mb-2">
-                        {project.id}
-                      </span>
-                      <div
-                        className={`h-[2px] mb-2 ${
-                          project.theme === "light"
-                            ? "bg-black/40"
-                            : "bg-gray-700"
-                        }`}
-                      />
-                      <h3 className="text-xl font-serif">{project.title}</h3>
-                    </div>
+            {/* ================= IMAGE ================= */}
+            <div className="w-full min-w-0 rounded-2xl border border-white/10 bg-white/5 p-2.5 backdrop-blur-xl sm:rounded-3xl sm:p-4">
 
-                    {/* Image */}
+              {/* Browser Header */}
+              <div className="flex items-center gap-1.5 rounded-t-xl bg-[#1b1b1b] px-3 py-2.5 sm:gap-2 sm:px-4 sm:py-3">
+                <span className="h-2.5 w-2.5 rounded-full bg-red-500 sm:h-3 sm:w-3" />
+                <span className="h-2.5 w-2.5 rounded-full bg-yellow-500 sm:h-3 sm:w-3" />
+                <span className="h-2.5 w-2.5 rounded-full bg-green-500 sm:h-3 sm:w-3" />
+              </div>
+
+              {/* Image */}
+              <div className="relative aspect-video w-full overflow-hidden rounded-b-xl sm:rounded-b-2xl">
+                <Image
+                  src={project.image}
+                  alt={project.title}
+                  fill
+                  priority={index === 0}
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-cover transition duration-700 hover:scale-105"
+                />
+              </div>
+            </div>
+
+            {/* ================= CONTENT ================= */}
+            <div className="flex min-w-0 flex-col">
+
+              {/* Project Number */}
+              <span className="text-sm font-medium text-cyan-400 sm:text-lg">
+                0{index + 1}/0{projects.length}
+              </span>
+
+              {/* Title */}
+              <h3 className="mt-3 break-words text-2xl font-bold leading-tight text-white sm:mt-4 sm:text-3xl lg:text-4xl">
+                {project.title}
+              </h3>
+
+              {/* Description */}
+              <p className="mt-4 text-sm leading-7 text-gray-300 sm:mt-6 sm:text-base sm:leading-8">
+                {project.description}
+              </p>
+
+              {/* Technologies */}
+              <div className="mt-6 flex flex-wrap gap-2 sm:mt-8 sm:gap-3">
+                {project.tech.map((item) => (
+                  <span
+                    key={item}
+                    className="rounded-full border border-cyan-500/20 bg-cyan-500/10 px-3 py-1.5 text-xs text-cyan-300 sm:px-4 sm:py-2 sm:text-sm"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+
+              {/* ================= BUTTONS ================= */}
+              {project.live || project.github ? (
+                <div className="mt-8 flex flex-wrap gap-3 sm:mt-10">
+                  {project.live && (
                     <a
-                      href={project.link}
+                      href={project.live}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="cursor-pointer"
+                      className="inline-flex items-center gap-2 rounded-full bg-cyan-500 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-cyan-400 sm:px-6 sm:py-3"
                     >
-                      <div className="relative w-full h-44 mb-4 overflow-hidden rounded-3xl group">
-                        <Image
-                          src={project.image}
-                          alt={project.title}
-                          fill
-                          sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 500px"
-                          className="object-cover transition duration-700 grayscale group-hover:grayscale-0"
-                        />
-                        <div className="absolute inset-0 bg-black/20 rounded-3xl" />
-                      </div>
+                      <ExternalLink size={17} />
+                      Live Demo
                     </a>
+                  )}
 
-                    {/* Description */}
-                    <div className="space-y-1 flex-grow">
-                      <p className="text-sm leading-relaxed opacity-90">
-                        {project.description}
-                      </p>
-                      <p className="text-xs uppercase tracking-widest opacity-60">
-                        {project.subText}
-                      </p>
-                    </div>
+                  {project.github && (
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-2.5 text-sm text-white transition hover:bg-white/10 sm:px-6 sm:py-3"
+                    >
+                      <Github size={17} />
+                      GitHub
+                    </a>
+                  )}
+                </div>
+              ) : null}
 
-                    {/* Footer */}
-                    <div className="mt-2 pt-2 border-t border-black/10 text-[10px] uppercase tracking-widest opacity-60">
-                      {project.tech}
-                    </div>
-                  </div>
-                ))}
-              </motion.div>
-            </AnimatePresence>
-          </div>
+              {/* ================= NAVIGATION ================= */}
+              <div className="mt-8 flex items-center justify-between sm:mt-12">
+
+                {/* Counter */}
+                <div className="text-xs text-gray-500 sm:text-sm">
+                  Project {index + 1} of {projects.length}
+                </div>
+
+                {/* Arrows */}
+                <div className="flex items-center gap-3 sm:gap-4">
+                  <button
+                    type="button"
+                    onClick={prev}
+                    aria-label="Previous project"
+                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/20 text-white transition-all duration-300 hover:border-cyan-400 hover:bg-cyan-500/10 hover:text-cyan-400 active:scale-95 sm:h-14 sm:w-14"
+                  >
+                    <ChevronLeft
+                      size={20}
+                      strokeWidth={1.8}
+                      className="sm:h-6 sm:w-6"
+                    />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={next}
+                    aria-label="Next project"
+                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/20 text-white transition-all duration-300 hover:border-cyan-400 hover:bg-cyan-500/10 hover:text-cyan-400 active:scale-95 sm:h-14 sm:w-14"
+                  >
+                    <ChevronRight
+                      size={20}
+                      strokeWidth={1.8}
+                      className="sm:h-6 sm:w-6"
+                    />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </AnimatePresence>
+
+        {/* Mobile Project Dots */}
+        <div className="mt-8 flex justify-center gap-2 lg:hidden">
+          {projects.map((_, dotIndex) => (
+            <button
+              key={dotIndex}
+              type="button"
+              onClick={() => setIndex(dotIndex)}
+              aria-label={`Go to project ${dotIndex + 1}`}
+              className={`h-2 rounded-full transition-all duration-300 ${index === dotIndex
+                ? "w-7 bg-cyan-400"
+                : "w-2 bg-white/20"
+                }`}
+            />
+          ))}
         </div>
-      </Reveal>
+      </div>
     </section>
   );
 }

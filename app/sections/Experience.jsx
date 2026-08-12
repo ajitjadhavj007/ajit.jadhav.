@@ -1,174 +1,122 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
-import Reveal from "../components/Reveal";
-import Image from "next/image";
+import { motion } from "framer-motion";
+import { Briefcase, GraduationCap, Calendar, MapPin } from "lucide-react";
 
 export default function Experience() {
-  const certs = [
-    { id: 1, name: "PYTHON", img: "/certificates/python.png", info: "Python Programming Basics & Advanced" },
-    { id: 2, name: "WORDPRESS", img: "/certificates/wordpress.png", info: "Developed WordPress Websites" },
-    { id: 3, name: "REACT", img: "/certificates/react.png", info: "React.js Frontend Development" },
-    { id: 4, name: "JAVA", img: "/certificates/java.png", info: "Java Programming & OOP Concepts" },
-    { id: 5, name: "AI", img: "/certificates/ai.jpg", info: "Artificial Intelligence & ML" },
-    { id: 6, name: "AWS Training", img: "/certificates/awstraining.jpg", info: "AWS Cloud Fundamentals" },
-    { id: 7, name: "C#", img: "/certificates/csharp.jpg", info: "C# Development Skills" },
-    { id: 8, name: "DIGITAL MARKETING", img: "/certificates/digitalmarketing.jpg", info: "Marketing Strategies Online" },
-    { id: 9, name: "GENERATIVE AI AWS", img: "/certificates/GenerativeAIAWS.jpg", info: "Generative AI on AWS" },
-    { id: 10, name: "GOOGLE ANALYTICS", img: "/certificates/GoogleAnalytics.jpg", info: "Web Analytics Expertise" },
-    { id: 11, name: "GOOGLE SHEETS", img: "/certificates/Googlesheets.jpg", info: "Spreadsheet Automation" },
-    { id: 12, name: "MATLAB", img: "/certificates/matlab.jpg", info: "MATLAB for Data Analysis" },
-    { id: 13, name: "MS EXCEL", img: "/certificates/msexcel.jpg", info: "Advanced Excel Skills" },
+  const experiences = [
+    {
+      type: "Experience",
+      title: "Web Developer Intern",
+      organization: "YCIS OIT",
+      date: "November 2025 – April 2026",
+      location: "Satara, Maharashtra",
+      icon: <Briefcase size={24} />,
+      points: [
+        "Delivered 3+ full-stack projects end-to-end, from requirements gathering to deployment, using React.js, Next.js, Node.js, and PHP.",
+        "Designed and implemented secure, normalized database schemas in MySQL and MongoDB, improving query performance and ensuring data integrity.",
+        "Wrote clean, maintainable, and testable code while adhering to industry-standard coding practices.",
+      ],
+      color: "from-cyan-500 to-blue-500",
+      shadow: "shadow-cyan-500/20"
+    },
+    {
+      type: "Education",
+      title: "Bachelor of Science in Computer Application",
+      organization: "K.B.P. University",
+      date: "June 2023 – May 2026",
+      location: "Satara, Maharashtra",
+      icon: <GraduationCap size={24} />,
+      points: [
+        "Achieved a CGPA of 8.82/10.",
+        "Gained comprehensive knowledge in Software Engineering, Data Structures, Algorithms, and Web Development.",
+        "Participated actively in technical seminars and hackathons.",
+      ],
+      color: "from-purple-500 to-pink-500",
+      shadow: "shadow-purple-500/20"
+    }
   ];
 
-  const [popupImg, setPopupImg] = useState(null);
-  const sliderRef = useRef(null);
-  const pauseRef = useRef(false);
-
-  // Continuous swipe
-  useEffect(() => {
-    const slider = sliderRef.current;
-    if (!slider) return;
-
-    const swipe = () => {
-      if (pauseRef.current) return;
-
-      const cardWidth = slider.clientWidth; // one full card
-      if (slider.scrollLeft + cardWidth >= slider.scrollWidth) {
-        slider.scrollTo({ left: 0, behavior: "smooth" });
-      } else {
-        slider.scrollBy({ left: cardWidth, behavior: "smooth" });
-      }
-    };
-
-    const interval = setInterval(swipe, 2500);
-    return () => clearInterval(interval);
-  }, []);
-
   return (
-    <section id="experience" className="pt-16 pb-16 px-4 md:px-6 lg:px-6 max-w-7xl mx-auto">
-      <Reveal>
-        <h2 className="text-3xl font-bold text-white mb-16 text-center">
-          Experience & Certifications
-        </h2>
+    <section id="experience" className="relative py-28 bg-[#020617] overflow-hidden">
+      {/* Background Gradients */}
+      <div className="absolute top-40 left-0 w-[500px] h-[500px] bg-cyan-600/10 blur-[150px] rounded-full pointer-events-none" />
+      <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-purple-600/10 blur-[150px] rounded-full pointer-events-none" />
 
-        <div className="grid lg:grid-cols-2 gap-16 items-start">
-          {/* LEFT COLUMN */}
-          <div>
-            <div className="relative group p-8 md:p-10 bg-[#020617] overflow-hidden border border-white/5 transition-all duration-700 hover:border-orange-200/20">
-              <div
-                className="absolute inset-0 opacity-[0.03]"
-                style={{
-                  backgroundImage: "url(https://www.transparenttextures.com/patterns/topography.png)",
-                }}
-              />
-              <div className="flex items-center gap-2 mb-6">
-                <div className="h-[1px] w-8 bg-orange-300/50"></div>
-                <span className="text-[10px] uppercase tracking-[0.3em] text-orange-200/70">
-                  Experience
-                </span>
-              </div>
-              <div className="relative z-10">
-                <h3 className="text-2xl md:text-3xl font-serif text-white mb-4">
-                  Web Development Intern
-                </h3>
-                <p className="text-xs uppercase tracking-widest text-gray-500 mb-6">
-                  June 2025 – Feb 2026
-                </p>
-                <h4 className="text-orange-200/90 text-sm tracking-widest uppercase mb-6">
-                  YCIS Satara
-                </h4>
-                <ul className="space-y-3 text-gray-400 text-sm">
-                  <li>• Developed responsive websites using WordPress</li>
-                  <li>• Improved UI using Tailwind</li>
-                  <li>• Bug fixing & optimization</li>
-                  <li>• Team collaboration</li>
-                </ul>
-                <div className="mt-8 flex gap-4 flex-wrap">
-                  <a
-                    href="https://unikbp.ac.in/"
-                    target="_blank"
-                    className="px-5 py-2 text-xs uppercase tracking-widest border border-orange-200/40 text-orange-200 transition hover:bg-orange-200 hover:text-black"
-                  >
-                    KBP University
-                  </a>
-                  <a
-                    href="https://rayatshikshan.edu/"
-                    target="_blank"
-                    className="px-5 py-2 text-xs uppercase tracking-widest border border-white/20 text-white transition hover:border-orange-200 hover:text-orange-200"
-                  >
-                    Rayat
-                  </a>
-                </div>
-              </div>
-              <div className="absolute -inset-1 bg-gradient-to-r from-orange-200/0 via-orange-200/5 to-orange-200/0 opacity-0 group-hover:opacity-100 transition duration-1000 blur-2xl" />
-            </div>
-          </div>
+      <div className="max-w-5xl mx-auto px-6 relative z-10">
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-center mb-20"
+        >
+          <p className="uppercase tracking-[8px] text-cyan-400 text-sm font-semibold">
+            My Journey
+          </p>
+          <h2 className="text-5xl md:text-6xl font-bold text-white mt-4">
+            Experience & Education
+          </h2>
+        </motion.div>
 
-          {/* RIGHT COLUMN - CERTIFICATES */}
-          <div className="relative">
-            <div className="flex items-center gap-2 mb-6">
-              <div className="h-[1px] w-8 bg-orange-300/50"></div>
-              <span className="text-[10px] uppercase tracking-[0.3em] text-orange-200/70">
-                Certifications
-              </span>
-            </div>
-
-            <div
-              ref={sliderRef}
-              className="flex overflow-hidden w-full h-[400px] relative"
-              onMouseEnter={() => (pauseRef.current = true)}
-              onMouseLeave={() => (pauseRef.current = false)}
+        <div className="space-y-12">
+          {experiences.map((item, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 0.6, ease: "easeOut" }}
+              className="relative"
             >
-              {[...certs, ...certs].map((c, index) => (
-                <div
-                  key={index}
-                  className="relative flex-shrink-0 w-full h-full cursor-pointer"
-                  onClick={() => setPopupImg(c.img)}
-                >
-                  <Image
-                    src={c.img}
-                    alt={c.name}
-                    fill
-                    className="object-contain rounded-xl"
-                    sizes="(max-width: 640px) 90vw, (max-width: 1024px) 80vw, 70vw"
-                  />
+              <div className={`relative p-8 md:p-10 rounded-3xl border border-white/10 bg-white/5 backdrop-blur-md overflow-hidden group hover:border-white/20 transition-all duration-500 hover:shadow-[0_0_40px_rgba(6,182,212,0.1)]`} >
+                
+                {/* Glow layer */}
+                <div className={`absolute -inset-1 bg-gradient-to-r ${item.color} opacity-0 group-hover:opacity-10 transition duration-1000 blur-xl`} />
 
-                  {/* Bottom overlay */}
-                  <div className="absolute bottom-0 left-0 w-full bg-black/60 opacity-0 hover:opacity-100 transition p-4 rounded-b-xl text-white">
-                    <p className="font-bold text-base md:text-lg">{c.name}</p>
-                    <p className="text-sm md:text-base">{c.info}</p>
+                <div className="flex flex-col md:flex-row md:items-start justify-between gap-6 relative z-10">
+                  <div className="flex-1">
+                    <div className="flex items-center gap-3 mb-4">
+                      <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${item.color} flex items-center justify-center text-white shadow-lg ${item.shadow}`}>
+                        {item.icon}
+                      </div>
+                      <span className="text-xs font-bold uppercase tracking-[0.2em] text-gray-400">
+                        {item.type}
+                      </span>
+                    </div>
+
+                    <h3 className="text-3xl font-bold text-white mb-2">
+                      {item.title}
+                    </h3>
+                    <h4 className="text-xl font-medium text-cyan-400 mb-6">
+                      {item.organization}
+                    </h4>
+
+                    <ul className="space-y-3">
+                      {item.points.map((point, i) => (
+                        <li key={i} className="flex items-start text-gray-300 leading-relaxed">
+                          <span className="mr-3 text-cyan-500 mt-1">✦</span>
+                          {point}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="flex flex-col gap-3 md:items-end mt-4 md:mt-0 pt-4 md:pt-0 border-t md:border-t-0 border-white/10">
+                    <div className="flex items-center gap-2 text-gray-400">
+                      <Calendar size={16} className="text-cyan-400" />
+                      <span className="text-sm font-medium">{item.date}</span>
+                    </div>
+                    <div className="flex items-center gap-2 text-gray-400">
+                      <MapPin size={16} className="text-purple-400" />
+                      <span className="text-sm font-medium">{item.location}</span>
+                    </div>
                   </div>
                 </div>
-              ))}
-            </div>
-          </div>
+              </div>
+            </motion.div>
+          ))}
         </div>
-      </Reveal>
-
-      {/* POPUP */}
-      {popupImg && (
-        <div
-          className="fixed inset-0 bg-black/70 flex items-center justify-center z-50 p-4"
-          onClick={() => setPopupImg(null)}
-        >
-          <div className="relative w-full max-w-3xl h-[80vh]">
-            <Image
-              src={popupImg}
-              alt="Certificate"
-              fill
-              className="object-contain rounded-lg"
-              sizes="(max-width: 768px) 90vw, (max-width: 1200px) 60vw, 50vw"
-            />
-            <button
-              className="absolute top-2 right-2 text-white text-3xl font-bold"
-              onClick={() => setPopupImg(null)}
-            >
-              ×
-            </button>
-          </div>
-        </div>
-      )}
+      </div>
     </section>
   );
 }

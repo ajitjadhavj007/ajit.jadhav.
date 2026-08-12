@@ -6,15 +6,15 @@ import Reveal from "../components/Reveal";
 const initialTestimonials = [
   {
     id: 1,
-    name: "John Doe",
-    role: "Frontend Developer at ABC Corp",
-    text: "Working with Saee was amazing! Their coding skills and attention to detail are top-notch.",
+    name: "Sakshi Shide",
+    role: "Full-stack Developer at  Ycis Oit",
+    text: "Working with Ajit was amazing! Their coding skills and attention to detail are top-notch.",
   },
   {
     id: 2,
-    name: "Jane Smith",
-    role: "Project Manager at XYZ Ltd",
-    text: "Saee delivers high-quality projects on time. Professional, reliable, and creative!",
+    name: "satish Doke",
+    role: "Project Manager at Ycis Oit ",
+    text: "Ajit delivers high-quality projects on time. Professional, reliable, and creative!",
   },
 ];
 
@@ -79,9 +79,8 @@ export default function Testimonials() {
                 {testimonials.map((_, index) => (
                   <button
                     key={index}
-                    className={`w-3 h-3 rounded-full ${
-                      index === active ? "bg-orange-300" : "bg-gray-600"
-                    }`}
+                    className={`w-3 h-3 rounded-full ${index === active ? "bg-orange-300" : "bg-gray-600"
+                      }`}
                     onClick={() => setActive(index)}
                   />
                 ))}

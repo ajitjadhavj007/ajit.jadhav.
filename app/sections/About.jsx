@@ -1,123 +1,137 @@
 "use client";
 
-import Reveal from "../components/Reveal";
+import { motion } from "framer-motion";
+import {
+  Code2,
+  Briefcase,
+  GraduationCap,
+  Rocket,
+} from "lucide-react";
+
+const stats = [
+  {
+    icon: <Code2 size={28} />,
+    number: "6+",
+    title: "Projects",
+  },
+  {
+    icon: <Briefcase size={28} />,
+    number: "6 Months",
+    title: "Internship",
+  },
+  {
+    icon: <GraduationCap size={28} />,
+    number: "8.82",
+    title: "CGPA",
+  },
+  {
+    icon: <Rocket size={28} />,
+    number: "2026",
+    title: "Graduate",
+  },
+];
 
 export default function About() {
-  const educationData = [
-    { title: "B.Voc Software Dev III", sub: "YCIS Satara", val: "Appearing" },
-    { title: "B.Voc Software Dev II", sub: "YCIS Satara", val: "9.3 CGPA" },
-    { title: "B.Voc Software Dev I", sub: "YCIS Satara", val: "8.67 CGPA" },
-  ];
-
-  const coreSkills = ["Teamwork", "Leadership", "Problem Solving", "Patience"];
-
   return (
-    <section id="about" className="py-20 px-6 max-w-6xl mx-auto text-white">
-      <Reveal>
-          {/* Header */}
-<div className="text-center mb-16">
-  <h2 className="text-3xl md:text-4xl font-serif uppercase tracking-[0.3em] text-white mb-4">
-    About Me & Core Values
-  </h2>
-  <div className="h-1 w-24 bg-blue-600 mx-auto rounded-full"></div>
-</div>
+    <section
+      id="about"
+      className="relative py-28 bg-[#020617] overflow-hidden"
+    >
+      {/* Glow */}
+      <div className="absolute -top-40 left-0 w-96 h-96 bg-cyan-500/10 blur-[150px] rounded-full" />
+      <div className="absolute bottom-0 right-0 w-96 h-96 bg-purple-600/10 blur-[150px] rounded-full" />
 
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
-          
-          {/* LEFT COLUMN */}
-          <div className="md:col-span-4 space-y-8">
-            
-            {/* Education */}
-            <div className="space-y-4">
-              <span className="text-[10px] uppercase tracking-widest text-blue-400 mb-4 block font-semibold italic">
-                  Education
-                </span>
+      <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
 
-              {educationData.map((edu, i) => (
-                <Reveal key={i} delay={i * 150}>
-                  <div className="bg-[#0f172a] border border-gray-800 p-4 rounded-lg flex justify-between items-center hover:border-blue-500/50 transition duration-500 hover:scale-[1.02]">
-                    <div>
-                      <p className="text-sm font-semibold">{edu.title}</p>
-                      <p className="text-[10px] text-gray-500 uppercase">
-                        {edu.sub}
-                      </p>
-                    </div>
-                    <span className="text-xs text-blue-400 font-mono">
-                      {edu.val}
-                    </span>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
+        {/* Left */}
+        <motion.div
+          initial={{ opacity: 0, x: -60 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+          viewport={{ once: true }}
+        >
+          <span className="text-cyan-400 uppercase tracking-[6px] text-sm font-semibold">
+            About Me
+          </span>
 
-            {/* Core Skills */}
-            <div>
-              <span className="text-[10px] uppercase tracking-widest text-gray-500 block mb-4">
-                Core Skills
-              </span>
+          <h2 className="text-5xl md:text-6xl font-bold mt-4 leading-tight text-white">
+            Passionate Full Stack
+            <span className="block text-cyan-400 mt-2">
+              Web Developer
+            </span>
+          </h2>
 
-              <div className="grid grid-cols-2 gap-4">
-                {coreSkills.map((skill, i) => (
-                  <Reveal key={i} delay={i * 150}>
-                    <div className="border border-blue-900/30 bg-[#0a0f1e]/50 p-4 rounded-lg text-center hover:scale-[1.05] transition duration-500">
-                      <p className="text-[10px] text-blue-400 mb-1 font-bold">
-                        0{i + 1}
-                      </p>
-                      <p className="text-xs uppercase tracking-wider">
-                        {skill}
-                      </p>
-                    </div>
-                  </Reveal>
-                ))}
-              </div>
-            </div>
+          <p className="mt-8 text-gray-300 text-lg leading-relaxed">
+            I'm <span className="text-white font-semibold">Ajit Jadhav</span>,
+            a Full-Stack Web Developer with hands-on experience building scalable, 
+            responsive, and high-performance web applications.
+            <br /><br />
+            I specialize in React.js, Next.js, Node.js, and MySQL. During my internship 
+            at YCIS OIT, I delivered multiple real-world projects and developed an AI-powered 
+            chatbot using NLP and the Gemini API. 
+            <br /><br />
+            I enjoy solving real-world problems, writing clean code, and creating modern 
+            user experiences that combine performance with elegant design.
+          </p>
+
+          <div className="flex flex-wrap gap-3 mt-10">
+            {[
+              "React.js",
+              "Next.js",
+              "Node.js",
+              "Express.js",
+              "MySQL",
+              "MongoDB",
+              "FastAPI",
+              "Python",
+              "Tailwind CSS",
+            ].map((item) => (
+              <motion.span
+                whileHover={{ scale: 1.05, backgroundColor: "rgba(6, 182, 212, 0.2)" }}
+                key={item}
+                className="px-5 py-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 text-cyan-300 transition-colors cursor-default"
+              >
+                {item}
+              </motion.span>
+            ))}
           </div>
+        </motion.div>
 
-          {/* RIGHT COLUMN */}
-          <div className="md:col-span-8 w-full">
-            <Reveal>
-              <div className="bg-[#0a0f1e] border border-blue-900/50 p-8 md:p-12 rounded-xl shadow-2xl relative overflow-hidden hover:scale-[1.01] transition duration-700">
-
-                {/* Glow */}
-                <div className="absolute -top-24 -left-24 w-80 h-48 bg-blue-600/10 blur-[100px]" />
-
-                <span className="text-[10px] uppercase tracking-widest text-blue-400 mb-4 block font-semibold italic">
-                  — Personal Bio
-                </span>
-
-                <h3 className="text-3xl md:text-4xl font-serif mb-6 leading-tight">
-                  WordPress & Front-end Developer <br />
-                  <span className="text-gray-400 italic text-2xl">
-                    Crafting Digital Excellence
-                  </span>
-                </h3>
-
-                <p className="text-gray-400 leading-relaxed text-lg mb-8 max-w-2xl">
-                  Hands-on experience in building responsive, user-friendly
-                  websites. Skilled in{" "}
-                  <span className="text-white">
-                    React.js, Tailwind CSS
-                  </span>
-                  , and WordPress CMS workflows. With a background in Software
-                  Development and exposure to deep learning, I bridge the gap
-                  between technical logic and visual aesthetics.
-                </p>
-
-                <div className="pt-6 border-t border-blue-900/30">
-                  <h4 className="text-xs uppercase tracking-widest text-gray-500 mb-4 font-bold">
-                    Languages
-                  </h4>
-                  <p className="text-blue-200 font-medium">
-                    Marathi • English • Hindi
-                  </p>
-                </div>
-
+        {/* Right */}
+        <motion.div
+          initial={{ opacity: 0, x: 60 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8, ease: "easeOut", staggerChildren: 0.2 }}
+          viewport={{ once: true }}
+          className="grid grid-cols-2 gap-6"
+        >
+          {stats.map((item, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              whileHover={{
+                y: -10,
+                scale: 1.05,
+                boxShadow: "0 20px 40px -15px rgba(6,182,212,0.3)"
+              }}
+              className="rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl p-8 text-center transition-all duration-300"
+            >
+              <div className="text-cyan-400 flex justify-center mb-5 drop-shadow-[0_0_10px_rgba(6,182,212,0.5)]">
+                {item.icon}
               </div>
-            </Reveal>
-          </div>
 
-        </div>
-      </Reveal>
+              <h3 className="text-4xl font-extrabold text-white">
+                {item.number}
+              </h3>
+
+              <p className="text-gray-400 mt-2 font-medium tracking-wider text-sm uppercase">
+                {item.title}
+              </p>
+            </motion.div>
+          ))}
+        </motion.div>
+      </div>
     </section>
   );
 }
